@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Two Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="stamp a"></span><span class="stamp b"></span></div>
+      <div>
+        <h1>The Two Postcards</h1>
+        <p id="tagline">Same postcard, mailed twice — ten things changed in the post.</p>
+      </div>
+    </div>
+    <nav id="sceneTabs" aria-label="Choose a postcard"></nav>
+    <div id="hudStats">
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streak">×0</strong></div>
+      <div class="stat"><label>Clock</label><strong id="clock">3:00</strong></div>
+      <div class="stat"><label>Hints</label><strong id="hints">3</strong></div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <figure class="postcard" id="cardA">
+      <canvas id="canvasA" width="1200" height="660" aria-label="Original postcard"></canvas>
+      <figcaption><span class="postmark">POSTED · FIRST PRINT</span><span class="cardName" id="nameA"></span></figcaption>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="postcard" id="cardB">
+      <canvas id="canvasB" width="1200" height="660" aria-label="Second postcard with differences"></canvas>
+      <figcaption><span class="postmark alt">POSTED · SECOND PRINT</span><span class="cardName" id="nameB"></span></figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <h2 id="overlayTitle"></h2>
+        <p id="overlayText"></p>
+        <div id="overlayButtons">
+          <button id="overlayPrimary" type="button"></button>
+          <button id="overlaySecondary" type="button">Replay this postcard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bottombar">
+    <div id="remainBox">
+      <strong id="remainCount">10</strong>
+      <span id="remainLabel">differences still hiding</span>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div id="foundStrip" aria-live="polite"><span class="foundEmpty">Ring a difference on either postcard to start the story…</span></div>
+    <div id="controls">
+      <button id="hintBtn" type="button" title="Hint (H)">Hint</button>
+      <button id="zenBtn" type="button" title="Zen mode (Z)">Zen</button>
+      <button id="pauseBtn" type="button" title="Pause (P)">Pause</button>
+      <button id="restartBtn" type="button" title="Restart (R)">Restart</button>
+      <button id="muteBtn" type="button" title="Sound (M)">Sound on</button>
+    </div>
+  </footer>
+  <p id="keys">Mouse or touch to ring · mirrored lens follows on both postcards · arrows + Enter for keyboard lens · Tab switches card · 1–4 postcards · H hint · Z zen · P pause · R restart · M mute</p>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
